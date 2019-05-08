@@ -15,4 +15,13 @@ however, this can be changed as necessary.
 This is a detailed guide on what is required to build `smelt` on different systems.
 
 ## [API Reference](https://nheri-simcenter.github.io/smelt/)
-This section provides details on syntax used in the library and shows how different portions of functionality have been implemented.
+This section provides details on syntax used in the library and shows
+how different portions of functionality have been implemented.
+
+## [Validation](https://github.com/NHERI-SimCenter/smelt/wiki/Validation)
+This section shows validation for current models implemented in `smelt`.
+
+## [Extending the Library](https://github.com/NHERI-SimCenter/smelt/wiki/Extending-the-Library)
+This section provides details on what is required to extend the
+library. This includes details on adding new stochastic models as well
+as helper functions that may be needed when adding new models.
