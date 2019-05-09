@@ -18,7 +18,7 @@ This is a detailed guide on what is required to build `smelt` on different syste
 This section provides details on syntax used in the library and shows
 how different portions of functionality have been implemented.
 
-## [Validation](https://github.com/NHERI-SimCenter/smelt/wiki/Valdation)
+## [Validation](https://github.com/NHERI-SimCenter/smelt/wiki/Validation)
 This section shows validation for current models implemented in `smelt`.
 
 ## [Extending the Library](https://github.com/NHERI-SimCenter/smelt/wiki/Extending-the-Library)
