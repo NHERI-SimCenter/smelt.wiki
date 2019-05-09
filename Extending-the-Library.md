@@ -11,7 +11,7 @@ function in
 [`configure.cc`](https://github.com/NHERI-SimCenter/smelt/blob/master/src/configure.cc)
 so that the factory can be initialized in programs that link to
 `smelt`. If no additional helper functions are required, this is all
-that need to be provided for new models to be included in `smelt`.
+that needs to be provided for new models to be included in `smelt`.
 
 In the event that additional helper functions are required, users can
 add these in the relevant location (e.g. [window
