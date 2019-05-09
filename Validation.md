@@ -57,4 +57,8 @@ NGA-West2 ground motion prediction equations (GMPEs). Given the stochastic
 nature of the simulations, the only way to check the implementation was
 by considering an ensemble of generated motions.
 
-[[images/allSpectra.png]]
+[[images/increaseM.png]]
+
+[[images/increaseR.png]]
+
+[[images/increaseV.png]]
