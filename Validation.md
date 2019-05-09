@@ -48,3 +48,13 @@ spectra are identical and are consistent with estimated power spectra
 presented in Vlachos et al. (2016).
 
 [[images/psPlot_Parkfield.png]]
+
+### Simulation of Ground Motions for a given Earthquake Scenario
+The next step in the `smelt` implementation validation was to compare
+the simulated ground motion time histories against both the MATLAB
+implementation provided by the model developers as well as the
+NGA-West2 ground motion prediction equations (GMPEs). Given the stochastic
+nature of the simulations, the only way to check the implementation was
+by considering an ensemble of generated motions.
+
+[[images/allSpectra.png]]
