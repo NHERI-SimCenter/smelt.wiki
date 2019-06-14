@@ -111,7 +111,7 @@ for the first height while the second figure shows the cross
 correlation between the second and third heights. As can be seen in
 these two figures, the two different results show very good agreement
 between the theoretical Kaimal values and the estimates based on the
-generated stochastic wind velocity time history.
+generated stochastic wind velocity time histories.
 
 [[images/S11.png]]
 
