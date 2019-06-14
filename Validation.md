@@ -80,3 +80,39 @@ by the NGA GMPEs.
 [[images/increaseR.png]]
 
 [[images/increaseV.png]]
+
+## Simulating wind velocity fluctuation using discrete frequency function and fast Fourier Transform (FFT) - Wittig & Sinha (1975)
+This model is based on the work presented in [Witting & Sinha
+(1975)](https://asa.scitation.org/doi/abs/10.1121/1.380702). This
+model allows users to generate time histories of the fluctuating wind
+velocity. This model generates discrete frequency functions which
+correspond to the Fourier transform of the time history of the fluctuating
+component of the wind velocity. The time history is then obtained by
+using the FFT algorithm. As inputs, the model requires the
+exposure category based on ASCE 7, the 3-second gust speed,
+the number of heights at which calculate the wind velocity time history
+and the total height to be considered.
+
+To verify that the stochastically generated wind velocity time
+histories match the target event, the power spectral density of the
+generated time histories is compared to an analytical spectral density
+based on the Kaimal wind spectrum model ([Kaimal et al
+(1972)](https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.49709841707),
+[Simiu & Scanlan
+(1996)](https://books.google.com/books/about/Winds_Effects_on_Structures.html?id=DcSZTIMZObEC))
+and the
+[Davenport](https://www.aivc.org/resource/dependence-wind-loads-meteorological-parameters)
+coherence function. In this validation example, the 3-second gust is
+set to 30 miles per hour, the exposure category is D, and time
+histories are generated at three different heights. An estimate of the
+power spectral density was compared to the analytical values, as shown
+in the two figures below. The first figure shows the auto correlation
+for the first height while the second figure shows the cross
+correlation between the second and third heights. As can be seen in
+these two figures, the two different results show very good agreement
+between the theoretical Kaimal values and the estimates based on the
+generated stochastic wind velocity time history.
+
+[[images/S11.pdf]]
+
+[[images/S23.pdf]]
