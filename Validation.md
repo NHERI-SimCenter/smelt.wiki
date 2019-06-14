@@ -89,13 +89,13 @@ velocity. This model generates discrete frequency functions which
 correspond to the Fourier transform of the time history of the fluctuating
 component of the wind velocity. The time history is then obtained by
 using the FFT algorithm. As inputs, the model requires the
-exposure category based on ASCE 7, the 3-second gust speed,
-the number of heights at which calculate the wind velocity time history
+exposure category based on ASCE 7, the 3-second gust wind speed,
+the number of heights at which to calculate the wind velocity time history,
 and the total height to be considered.
 
 To verify that the stochastically generated wind velocity time
 histories match the target event, the power spectral density of the
-generated time histories is compared to an analytical spectral density
+generated time histories is compared to the analytical spectral density
 based on the Kaimal wind spectrum model ([Kaimal et al
 (1972)](https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.49709841707),
 [Simiu & Scanlan
