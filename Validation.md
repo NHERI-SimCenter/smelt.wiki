@@ -104,8 +104,8 @@ and the
 [Davenport](https://www.aivc.org/resource/dependence-wind-loads-meteorological-parameters)
 coherence function. In this validation example, the 3-second gust is
 set to 30 miles per hour, the exposure category is D, and time
-histories are generated at three different heights. An estimate of the
-power spectral density was compared to the analytical values, as shown
+histories are generated at three different heights. Estimates of the
+power spectral density are compared to the analytical values, as shown
 in the two figures below. The first figure shows the auto correlation
 for the first height while the second figure shows the cross
 correlation between the second and third heights. As can be seen in
