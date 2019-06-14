@@ -81,17 +81,18 @@ by the NGA GMPEs.
 
 [[images/increaseV.png]]
 
-## Simulating wind velocity fluctuation using discrete frequency function and fast Fourier Transform (FFT) - Wittig & Sinha (1975)
+## Simulating wind velocity fluctuation using discrete frequency function and fast Fourier Transform (FFT)- Wittig & Sinha (1975)
 This model is based on the work presented in [Witting & Sinha
-(1975)](https://asa.scitation.org/doi/abs/10.1121/1.380702). This
-model allows users to generate time histories of the fluctuating wind
-velocity. This model generates discrete frequency functions which
-correspond to the Fourier transform of the time history of the fluctuating
-component of the wind velocity. The time history is then obtained by
-using the FFT algorithm. As inputs, the model requires the
-exposure category based on ASCE 7, the 3-second gust wind speed,
-the number of heights at which to calculate the wind velocity time history,
-and the total height to be considered.
+(1975)](https://asa.scitation.org/doi/abs/10.1121/1.380702). It allows
+users to generate time histories of fluctuating wind velocity. This is
+accomplished by generating discrete frequency functions which
+correspond to the Fourier transform of the time history of the
+fluctuating component of the wind velocity. The time history is then
+obtained by applying the FFT algorithm to the discrete frequency
+functions. As inputs, the model requires the exposure category based on
+ASCE 7, the 3-second gust wind speed, the number of heights at which
+to calculate the wind velocity time history, and the total height to
+be considered.
 
 To verify that the stochastically generated wind velocity time
 histories match the target event, the power spectral density of the
