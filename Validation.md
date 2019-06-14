@@ -113,6 +113,6 @@ these two figures, the two different results show very good agreement
 between the theoretical Kaimal values and the estimates based on the
 generated stochastic wind velocity time history.
 
-[[images/S11.pdf]]
+[[images/S11.png]]
 
-[[images/S23.pdf]]
+[[images/S23.png]]
