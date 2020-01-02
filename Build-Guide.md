@@ -1,5 +1,5 @@
 # Build Guide
-`smelt` can be built on different platforms using [`cmake`](https://cmake.org/) version 3.0 or greater. The necessary
+`smelt` can be built on different platforms using [`conan`](https://conan.io/) and [`cmake`](https://cmake.org/) version 3.0 or greater. The necessary
 configuration files to find external dependencies and build the library are included in the GitHub repository. Currently,
 `smelt` has been tested on the following system configurations:
 
@@ -13,8 +13,9 @@ configuration files to find external dependencies and build the library are incl
 - Windows Server 2016 with Visual Studio 17
 
 ## External Dependencies
-`smelt` has several header-only dependencies which are all contained in the `external` folder of the `master` branch. These
-include:
+All external dependencies in `smelt` are managed using `conan`. How to install these dependencies and build `smelt`
+is described in the [Building and Testing](#building-and-testing) section. `smelt` has several header-only dependencies,
+which include:
 - [Boost](https://www.boost.org/): For random number generation, statistical distributions and functions
 - [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page): For linear algebra and matrix operations
 - [Catch2](https://github.com/catchorg/Catch2): For unit testing
@@ -24,52 +25,37 @@ In addition to header-only dependencies, `smelt` also requires the following pac
 - [Intel Math Kernel Library (MKL)](https://software.intel.com/en-us/mkl)
 - [Intel Integrated Performance Primitives (IPP)](https://software.intel.com/en-us/intel-ipp)
 
-Mac and Windows users can install them through [`conda`](https://docs.conda.io/en/latest/) while Ubuntu users
-can install them using `apt`. Otherwise, these packages can alse be downloaded directly from Intel and installed manually.
-
-The `cmake` build has been configured to discover these libraries through environment variables that need to be set
-prior to configuring the build. When installing the libraries manually or using `apt`, these environment variables
-can be set using scripts provided by Intel, which will be located in the installation directories for MKL and IPP. For
-MKL, run the script `mklvars.sh` on Linux and MacOS to set the required environment variables. On Windows, this is achieved
-by running the `mklvars.bat` script. The process is the same for IPP, where the script is named `ippvars.sh` (Linux and MacOS)
-or `ippvars.bat` (Windows). After these scripts have been executed, the build process can be started.
-
-When using `conda` to install the dependencies, the header files and binaries are installed separately. Run the following
-commands to install the MKL and IPP dependencies:
-
-```
-  conda install -c intel mkl --yes
-  conda install -c intel mkl-include --yes
-  conda install -c intel ipp --yes
-  conda install -c intel ipp-include --yes
-```
-
-Once installation has been completed, the `MKLROOT` and `IPPROOT` environment variables need to be set. Additionally, the libraries
-need to be added the path. This is done by running the following:
-- MacOS
-```
-  export MKLROOT=/path/to/miniconda
-  export IPPROOT=/path/to/miniconda
-  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/path/to/miniconda/lib
-```
-- Windows
-```
-  set MKLROOT=\path\to\miniconda
-  set IPPROOT=\path\to\miniconda
-  set PATH=%PATH%;%MKLROOT%\Library\bin
-  set PATH=%PATH%;%IPPROOT%\Library\bin
-  set PATH=%PATH%;%MKLROOT%\Library\lib
-  set PATH=%PATH%;%IPPROOT%\Library\lib
-```
+The `cmake` build has been configured to discover these libraries through `conan`, so no additional work is required
+to make these dependencies available to the compiler. 
 
 ## Building and Testing
-Once the required dependencies have been installed and environment variables set, `smelt` is ready to be built. To configure
-and start the build, run the following commands:
+In order to build `smelt`, `cmake` and `conan` need to be installed. `cmake` can be downloaded and installed from the
+[project web page](https://cmake.org/). `conan` can be installed through `pip` as follows:
+
+```
+pip install conan
+```
+
+Please make sure you are using **Python3** as SimCenter applications do not support Python2. Once `conan` has completed
+installation, it is necessary to add the remotes from which dependencies are pulled in. To do so, run the following
+commands:
+
+```
+conan remote add conan-community https://api.bintray.com/conan/conan-community/conan
+conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
+conan remote add vthiery https://api.bintray.com/conan/vthiery/conan-packages
+conan remote add catchorg https://api.bintray.com/conan/catchorg/Catch2
+conan remote add simcenter https://api.bintray.com/conan/nheri-simcenter/simcenter 
+```
+
+With these remotes added, we are now ready to start building. From the root directory in the repository, run
+the following commands to configure and start the build:
 
 - Linux and MacOS
 ```
   mkdir build
   cd build
+  conan install ..
   cmake .. -DCMAKE_BUILD_TYPE=Release
   make
 ```
@@ -77,6 +63,7 @@ and start the build, run the following commands:
 ```
   mkdir build
   cd build
+  conan install ..
   cmake -DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=TRUE -DBUILD_SHARED_LIBS=TRUE ..
   cmake --build . --target ALL_BUILD --config Release
 ```
