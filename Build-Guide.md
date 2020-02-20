@@ -79,4 +79,4 @@ correctly on your system:
   ctest -C Release --verbose
 ```
 
-If all tests pass, `smelt` has been built successfully and is ready for use.
+If all tests pass, `smelt` has been built successfully and is ready for use. Do not worry if the output from the tests show error messages, as some of the tests are supposed to throw exceptions. If `ctest` shows that 100% of tests passed, then everything is working as expected.
