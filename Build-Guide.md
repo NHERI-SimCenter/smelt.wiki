@@ -64,7 +64,7 @@ the following commands to configure and start the build:
   mkdir build
   cd build
   conan install ..
-  cmake -DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=TRUE -DBUILD_SHARED_LIBS=TRUE ..
+  cmake -DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=TRUE -DBUILD_SHARED_LIBS=FALSE ..
   cmake --build . --target ALL_BUILD --config Release
 ```
 
